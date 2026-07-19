@@ -17,18 +17,20 @@
   }
 
   .domain-hero {
-    font-size: clamp(2.5rem, 7vw, 5rem);
-    line-height: 0.92;
+    font-size: clamp(1.75rem, 7vw, 5rem);
+    line-height: 1.0;
     font-weight: 700;
     letter-spacing: -0.065em;
     background: linear-gradient(90deg, #ffffff, #e0e7ff);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    overflow-wrap: break-word;
+    word-break: break-word;
   }
 
   .section-header {
-    font-size: 2.65rem;
-    line-height: 1.05;
+    font-size: clamp(1.75rem, 5.5vw, 2.65rem);
+    line-height: 1.1;
     font-weight: 600;
     letter-spacing: -0.04em;
   }
