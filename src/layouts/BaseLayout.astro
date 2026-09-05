@@ -16,6 +16,7 @@ const {
 
 const canonicalURL = new URL(Astro.url.pathname, SITE.url);
 const publishedDate = '2026-06-30';
+const modifiedDate = '2026-09-05';
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -36,14 +37,19 @@ const structuredData = {
       description,
       isPartOf: { '@id': `${SITE.url}/#website` },
       datePublished: publishedDate,
-      dateModified: publishedDate,
+      dateModified: modifiedDate,
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: SITE.productImage,
+        contentUrl: SITE.productImage,
+      },
       inLanguage: 'en-US',
     },
     {
       '@type': 'Product',
       '@id': `${SITE.url}/#product`,
       name: 'secureaiframeworks.one Premium Domain Name',
-      image: 'https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/c75e182d-4adb-458a-1296-a287fc01c600/public',
+      image: SITE.productImages,
       description:
         'The definitive premium domain for secure AI frameworks, positioned as the singular choice for enterprise AI security, guardrails, and trustworthy frameworks. Available for acquisition.',
       url: SITE.url,
@@ -121,6 +127,8 @@ const structuredData = {
       name: SITE.name,
       url: SITE.url,
       email: SITE.email,
+      logo: SITE.productImage,
+      image: SITE.productImage,
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Scottsdale',
@@ -150,13 +158,19 @@ const structuredData = {
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/c75e182d-4adb-458a-1296-a287fc01c600/public" />
+    <meta property="og:image" content={SITE.ogImage} />
+    <meta property="og:image:secure_url" content={SITE.ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="secureaiframeworks.one — premium domain for secure AI frameworks" />
     <meta property="og:locale" content={SITE.locale} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/c75e182d-4adb-458a-1296-a287fc01c600/public" />
+    <meta name="twitter:image" content={SITE.ogImage} />
+    <meta name="twitter:image:alt" content="secureaiframeworks.one" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />

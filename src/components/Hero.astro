@@ -1,18 +1,19 @@
 ---
-import { ACQUISITION_MAILTO } from '../config/site';
-
-const heroImage = 'https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/c75e182d-4adb-458a-1296-a287fc01c600/public';
+import { ACQUISITION_MAILTO, SITE } from '../config/site';
 ---
 
 <header class="relative min-h-[100dvh] flex items-center pt-20">
-  <!-- Background image -->
+  <!-- Background image (on-domain so crawlers can fetch Product.image) -->
   <div class="absolute inset-0 z-0">
     <img
-      src={heroImage}
-      alt=""
+      src={SITE.productImage}
+      alt="secureaiframeworks.one premium domain"
+      width="1144"
+      height="768"
       class="w-full h-full object-cover"
       loading="eager"
       decoding="async"
+      fetchpriority="high"
     />
     <div class="absolute inset-0 bg-[#0a0a0f]/70"></div>
   </div>
