@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE, ACQUISITION_MAILTO } from '../config/site';
+import { SITE } from '../config/site';
 
 interface Props {
   title?: string;
@@ -16,7 +16,10 @@ const {
 
 const canonicalURL = new URL(Astro.url.pathname, SITE.url);
 const publishedDate = '2026-06-30';
-const modifiedDate = '2026-09-05';
+const modifiedDate = '2026-11-18';
+
+/** Absolute image URLs Google can crawl + index for merchant listings. */
+const productImageUrls = SITE.productImages.map((img) => img.url);
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -42,6 +45,8 @@ const structuredData = {
         '@type': 'ImageObject',
         url: SITE.productImage,
         contentUrl: SITE.productImage,
+        width: 1144,
+        height: 768,
       },
       inLanguage: 'en-US',
     },
@@ -49,10 +54,12 @@ const structuredData = {
       '@type': 'Product',
       '@id': `${SITE.url}/#product`,
       name: 'secureaiframeworks.one Premium Domain Name',
-      image: SITE.productImages,
+      // URL strings match Google's merchant listing examples (1x1, 4x3, 16x9).
+      image: productImageUrls,
       description:
         'The definitive premium domain for secure AI frameworks, positioned as the singular choice for enterprise AI security, guardrails, and trustworthy frameworks. Available for acquisition.',
       url: SITE.url,
+      sku: 'secureaiframeworks-one',
       category: 'Premium Domain Name',
       brand: {
         '@type': 'Brand',
@@ -60,9 +67,12 @@ const structuredData = {
       },
       offers: {
         '@type': 'Offer',
-        url: ACQUISITION_MAILTO,
+        // Merchant listings require a crawlable product page URL (not mailto).
+        url: SITE.url,
         price: SITE.price,
         priceCurrency: 'USD',
+        priceValidUntil: '2027-12-31',
+        itemCondition: 'https://schema.org/NewCondition',
         availability: 'https://schema.org/InStock',
         seller: {
           '@type': 'Organization',
@@ -117,6 +127,12 @@ const structuredData = {
           '@type': 'Organization',
           name: SITE.name,
         },
+        datePublished: publishedDate,
+        reviewRating: {
+          '@type': 'Rating',
+          ratingValue: '5',
+          bestRating: '5',
+        },
         reviewBody:
           'A category-defining domain for the secure AI frameworks space — the singular .one TLD positions it as the definitive, authoritative choice with powerful brand equity.',
       },
@@ -127,7 +143,13 @@ const structuredData = {
       name: SITE.name,
       url: SITE.url,
       email: SITE.email,
-      logo: SITE.productImage,
+      logo: {
+        '@type': 'ImageObject',
+        url: SITE.productImage,
+        contentUrl: SITE.productImage,
+        width: 1144,
+        height: 768,
+      },
       image: SITE.productImage,
       address: {
         '@type': 'PostalAddress',
@@ -165,6 +187,9 @@ const structuredData = {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="secureaiframeworks.one — premium domain for secure AI frameworks" />
     <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:price:amount" content={SITE.price} />
+    <meta property="og:price:currency" content="USD" />
+    <meta property="product:availability" content="instock" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -173,6 +198,7 @@ const structuredData = {
     <meta name="twitter:image:alt" content="secureaiframeworks.one" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="image" href={SITE.productImage} fetchpriority="high" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>

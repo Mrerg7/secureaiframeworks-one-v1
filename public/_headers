@@ -1,19 +1,35 @@
-/*
+# Canonical Link headers must NOT apply to Product.image assets.
+# A sitewide Link: rel=canonical on JPEGs makes Google treat those URLs as
+# non-indexable image resources, which Search Console reports as
+# Merchant listings → Missing field "image".
+
+/
+  X-Robots-Tag: index, follow
+  Link: <https://secureaiframeworks.one/>; rel="canonical"
+
+/index.html
   X-Robots-Tag: index, follow
   Link: <https://secureaiframeworks.one/>; rel="canonical"
 
 /product.jpg
   Cache-Control: public, max-age=31536000, immutable
   Content-Type: image/jpeg
+  X-Robots-Tag: index, follow
 
 /og-image.jpg
   Cache-Control: public, max-age=31536000, immutable
   Content-Type: image/jpeg
+  X-Robots-Tag: index, follow
 
 /images/*
   Cache-Control: public, max-age=31536000, immutable
+  Content-Type: image/jpeg
+  X-Robots-Tag: index, follow
 
 /sitemap-index.xml
+  Content-Type: application/xml; charset=utf-8
+
+/sitemap-0.xml
   Content-Type: application/xml; charset=utf-8
 
 /404.html

@@ -9,14 +9,34 @@ export const SITE = {
   location: 'Scottsdale, Arizona',
   price: '15997',
   googleSiteVerification: 'i3lCVDSEuEosrNsJwy4_vWvNU0E0UgiWTEHeALjXPiY',
-  /** On-domain JPEG so Googlebot can crawl Product.image (Cloudflare Images 403s bots). */
+  /**
+   * On-domain JPEG so Googlebot can crawl Product.image
+   * (Cloudflare Images historically 403'd bots → Search Console "Missing field image").
+   */
   productImage: 'https://secureaiframeworks.one/product.jpg',
   ogImage: 'https://secureaiframeworks.one/og-image.jpg',
+  /** Google recommends 1x1, 4x3, and 16x9 Product images for merchant listings. */
   productImages: [
-    'https://secureaiframeworks.one/images/product-1x1.jpg',
-    'https://secureaiframeworks.one/images/product-4x3.jpg',
-    'https://secureaiframeworks.one/images/product-16x9.jpg',
-    'https://secureaiframeworks.one/product.jpg',
+    {
+      url: 'https://secureaiframeworks.one/images/product-1x1.jpg',
+      width: 768,
+      height: 768,
+    },
+    {
+      url: 'https://secureaiframeworks.one/images/product-4x3.jpg',
+      width: 1024,
+      height: 768,
+    },
+    {
+      url: 'https://secureaiframeworks.one/images/product-16x9.jpg',
+      width: 1144,
+      height: 644,
+    },
+    {
+      url: 'https://secureaiframeworks.one/product.jpg',
+      width: 1144,
+      height: 768,
+    },
   ],
 } as const;
 
