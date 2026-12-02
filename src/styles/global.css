@@ -5,67 +5,48 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    color-scheme: dark;
+  }
+
   body {
     @apply bg-[#0a0a0f] text-white overflow-x-hidden font-sans antialiased;
   }
+
+  /* Focus visible for accessibility */
+  :focus-visible {
+    outline: 2px solid #22f5ff;
+    outline-offset: 2px;
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
+/* Ensure form inputs have proper contrast on dark background */
 @layer components {
-  .font-display {
-    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-    font-weight: 600;
-  }
-
-  .domain-hero {
-    font-size: clamp(1.75rem, 7vw, 5rem);
-    line-height: 1.0;
-    font-weight: 700;
-    letter-spacing: -0.065em;
-    background: linear-gradient(90deg, #ffffff, #e0e7ff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    overflow-wrap: break-word;
-    word-break: break-word;
-  }
-
-  .section-header {
-    font-size: clamp(1.75rem, 5.5vw, 2.65rem);
-    line-height: 1.1;
-    font-weight: 600;
-    letter-spacing: -0.04em;
-  }
-
-  .glass {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .modern-card {
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-                box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-                border-color 0.3s ease;
-  }
-
-  .modern-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-    border-color: rgba(34, 245, 255, 0.3);
-  }
-
   .form-input {
+    @apply bg-white/5 border border-white/15 text-white placeholder:text-white/40;
     transition: all 0.2s ease;
+    color-scheme: dark;
+  }
+
+  .form-input option {
+    background-color: #0a0a0f;
+    color: #ffffff;
   }
 
   .form-input:focus {
-    outline: none;
-    border-color: #22f5ff;
+    @apply outline-none border-brand-500/60;
     box-shadow: 0 0 0 3px rgba(34, 245, 255, 0.1);
-  }
-
-  .nav-scrolled {
-    background: rgba(10, 10, 15, 0.95);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 }

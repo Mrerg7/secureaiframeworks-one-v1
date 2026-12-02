@@ -1,0 +1,90 @@
+---
+import { ACQUISITION_MAILTO } from '../config/site';
+---
+
+<!-- Exit Intent Popup -->
+<div id="exit-intent-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="exit-intent-title">
+  <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" aria-hidden="true"></div>
+  <div class="relative w-full max-w-md glass rounded-3xl p-8 border border-white/10 transform transition-all">
+    <button id="exit-intent-close" class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 text-white/60 hover:text-white transition-colors" aria-label="Close popup">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <div class="text-center">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-500/20 to-accent-500/20 border border-white/20 mb-6">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+      </div>
+
+      <h2 id="exit-intent-title" class="text-2xl font-semibold tracking-tight mb-3">Before you go…</h2>
+      <p class="text-white/70 mb-6">secureaiframeworks.one won't be available forever. Secure your position as <em>The One</em> in AI security.</p>
+
+      <div class="space-y-3">
+        <a href={ACQUISITION_MAILTO}
+           class="block w-full py-3.5 rounded-2xl bg-gradient-to-r from-brand-500 to-accent-500 font-semibold text-[#0a0a0f] text-center hover:brightness-105 transition-all active:scale-[0.985]">
+          Claim This Domain Now
+        </a>
+        <button id="exit-intent-dismiss" class="block w-full py-3.5 rounded-2xl border border-white/20 font-medium text-white/70 hover:bg-white/5 transition-colors text-center">
+          No thanks, I'll pass
+        </button>
+      </div>
+
+      <p class="mt-4 text-[11px] text-white/40 tracking-wide">This offer expires when the domain is acquired. One buyer only.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const modal = document.getElementById('exit-intent-modal');
+    const closeBtn = document.getElementById('exit-intent-close');
+    const dismissBtn = document.getElementById('exit-intent-dismiss');
+    const hasSeen = sessionStorage.getItem('exitIntentShown');
+
+    if (hasSeen || modal === null) return;
+
+    let mouseY = 0;
+    let hasTriggered = false;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseY = e.clientY;
+    });
+
+    document.addEventListener('mouseleave', (e) => {
+      if (hasTriggered) return;
+      if (mouseY <= 0 && e.clientY <= 0) {
+        showModal();
+      }
+    });
+
+    function showModal() {
+      hasTriggered = true;
+      sessionStorage.setItem('exitIntentShown', 'true');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function hideModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    closeBtn?.addEventListener('click', hideModal);
+    dismissBtn?.addEventListener('click', hideModal);
+
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) hideModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal?.classList.contains('hidden')) {
+        hideModal();
+      }
+    });
+  })();
+</script>

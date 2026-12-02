@@ -5,24 +5,29 @@ import { ACQUISITION_MAILTO, SITE } from '../config/site';
 <header class="relative min-h-[100dvh] flex items-center pt-20">
   <!-- Background image (on-domain so crawlers can fetch Product.image) -->
   <div class="absolute inset-0 z-0">
-    <img
-      src={SITE.productImage}
-      alt="secureaiframeworks.one premium domain"
-      width="1144"
-      height="768"
-      class="w-full h-full object-cover"
-      loading="eager"
-      decoding="async"
-      fetchpriority="high"
-    />
-    <div class="absolute inset-0 bg-[#0a0a0f]/70"></div>
+    <picture>
+      <source media="(max-width: 768px)" srcset="/images/product-4x3.jpg" type="image/jpeg" />
+      <source media="(max-width: 1200px)" srcset="/images/product-16x9.jpg" type="image/jpeg" />
+      <img
+        src={SITE.productImage}
+        alt="secureaiframeworks.one premium domain"
+        width="1144"
+        height="768"
+        class="w-full h-full object-cover"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </picture>
+    <div class="absolute inset-0 bg-gradient-to-b from-[#0a0a0f]/80 via-[#0a0a0f]/60 to-[#0a0a0f]/90"></div>
   </div>
 
   <div class="max-w-5xl mx-auto px-6 pb-16 pt-12 md:pt-8 text-center relative z-10">
-    <!-- Premium Badge -->
+    <!-- Premium Badge with Urgency -->
     <div class="inline-flex items-center gap-x-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 mb-8">
       <div class="w-1.5 h-1.5 bg-brand-500 rounded-full animate-pulse"></div>
       <span class="text-xs font-semibold tracking-[1.5px] text-white/80">THE DEFINITIVE DOMAIN</span>
+      <span class="px-2 py-0.5 bg-emerald-400/20 text-emerald-400 rounded-full text-[10px] font-mono tracking-widest">LIMITED AVAILABILITY</span>
     </div>
 
     <!-- Domain Name -->
@@ -41,30 +46,71 @@ import { ACQUISITION_MAILTO, SITE } from '../config/site';
       for enterprise-grade AI security.
     </p>
 
+    <!-- Trust Badges -->
+    <div class="mb-8 flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-8 gap-y-2 text-xs text-white/50">
+      <div class="flex items-center gap-x-1.5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 10l7-7m0 0l7 7" />
+        </svg>
+        <span>Instant Transfer</span>
+      </div>
+      <div class="flex items-center gap-x-1.5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 8.944 11.922a12.024 12.024 0 01-4.462-8.968" />
+        </svg>
+        <span>Escrow Protected</span>
+      </div>
+      <div class="flex items-center gap-x-1.5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>Clean Title</span>
+      </div>
+      <div class="flex items-center gap-x-1.5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+        <span>The Definitive Choice</span>
+      </div>
+    </div>
+
+    <!-- Urgency Indicator -->
+    <div class="mb-6 flex items-center justify-center gap-x-3 text-sm text-white/60">
+      <div class="flex items-center gap-x-1.5 bg-white/5 px-4 py-2 rounded-2xl border border-white/10">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-brand-500 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+        </svg>
+        <span id="viewer-count" class="font-mono font-semibold text-brand-500">12</span>
+        <span>viewing now</span>
+      </div>
+      <div class="flex items-center gap-x-1.5 bg-white/5 px-4 py-2 rounded-2xl border border-white/10">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>Only 1 available</span>
+      </div>
+    </div>
+
     <!-- CTAs -->
     <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
       <a href={ACQUISITION_MAILTO}
-         class="group w-full sm:w-auto inline-flex items-center justify-center gap-x-3 px-9 py-4 text-lg font-semibold rounded-3xl bg-gradient-to-r from-brand-500 to-accent-500 text-[#0a0a0f] hover:brightness-105 active:scale-[0.985] transition-all shadow-xl shadow-brand-500/20">
+         class="group w-full sm:w-auto inline-flex items-center justify-center gap-x-3 px-9 py-4 text-lg font-semibold rounded-3xl bg-gradient-to-r from-brand-500 to-accent-500 text-[#0a0a0f] hover:brightness-105 active:scale-[0.985] transition-all shadow-xl shadow-brand-500/20 min-h-[56px]">
         <span>Secure This Asset</span>
         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" d="M14 5l7 7-7 7m-4-7h11" />
         </svg>
       </a>
       <a href="#positioning"
-         class="w-full sm:w-auto inline-flex items-center justify-center gap-x-2 px-8 py-4 text-lg font-medium rounded-3xl border border-white/20 hover:bg-white/5 transition-colors">
+         class="w-full sm:w-auto inline-flex items-center justify-center gap-x-2 px-8 py-4 text-lg font-medium rounded-3xl border border-white/20 hover:bg-white/5 transition-colors min-h-[56px]">
         Explore the Opportunity
       </a>
     </div>
 
-    <div class="mt-12 flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-8 gap-y-2 text-xs text-white/50">
-      <div class="flex items-center gap-x-1.5">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 10l7-7m0 0l7 7" />
-        </svg>
-        <span>Instant Transfer</span>
-      </div>
-      <div>Escrow Protected</div>
-      <div>The Definitive Choice</div>
+    <!-- Price Display -->
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-8 gap-y-2 text-sm text-white/60">
+      <span class="font-semibold text-white">Price: <span class="text-brand-500 font-mono">$15,997</span></span>
+      <span class="text-emerald-400 font-medium">One-time • Full ownership</span>
     </div>
   </div>
 
@@ -78,3 +124,16 @@ import { ACQUISITION_MAILTO, SITE } from '../config/site';
     </div>
   </div>
 </header>
+
+<script>
+  // Simulate viewer count (in production, use real analytics)
+  const viewerCount = document.getElementById('viewer-count');
+  if (viewerCount) {
+    let count = 12;
+    setInterval(() => {
+      count += Math.random() > 0.7 ? 1 : -1;
+      count = Math.max(8, Math.min(25, count));
+      viewerCount.textContent = count;
+    }, 8000);
+  }
+</script>

@@ -18,6 +18,8 @@ const canonicalURL = new URL(Astro.url.pathname, SITE.url);
 const publishedDate = '2026-06-30';
 const modifiedDate = '2026-09-05';
 
+const currentYear = new Date().getFullYear();
+
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -28,6 +30,14 @@ const structuredData = {
       name: SITE.name,
       description,
       inLanguage: 'en-US',
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: {
+          '@type': 'EntryPoint',
+          urlTemplate: `${SITE.url}/search?q={search_term_string}`,
+        },
+        'query-input': 'required name=search_term_string',
+      },
     },
     {
       '@type': 'WebPage',
@@ -44,6 +54,23 @@ const structuredData = {
         contentUrl: SITE.productImage,
       },
       inLanguage: 'en-US',
+      breadcrumb: {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: SITE.url,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Premium Domain',
+            item: `${SITE.url}/`,
+          },
+        ],
+      },
     },
     {
       '@type': 'Product',
@@ -135,18 +162,69 @@ const structuredData = {
         addressRegion: 'AZ',
         addressCountry: 'US',
       },
+      sameAs: [
+        'https://twitter.com/secureai',
+        'https://linkedin.com/company/secureai',
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE.url}/#faq`,
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'What is included with the domain purchase?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Full ownership of secureaiframeworks.one, instant transfer to your registrar account, clean title with no encumbrances, and escrow-protected transaction via Escrow.com.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How does the escrow process work?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'We use Escrow.com for all transactions. The buyer deposits funds with Escrow.com, we transfer the domain to your registrar, you verify receipt, then Escrow.com releases funds to us. Both parties are protected.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Can I make an offer below the asking price?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Serious offers are welcome. Submit your offer via the inquiry form. We evaluate all reasonable offers and typically respond within 24 hours.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How long does domain transfer take?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Transfers are typically instant to same-day for most registrars. International transfers may take 1-5 business days depending on registrar policies.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Is the price negotiable?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'The listed price of $15,997 represents fair market value for this premium domain. We consider serious, qualified offers from verified buyers.',
+          },
+        },
+      ],
     },
   ],
 };
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="h-full" style="color-scheme: dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
     <meta name="google-site-verification" content={SITE.googleSiteVerification} />
+    <meta name="theme-color" content="#0a0a0f" />
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -165,18 +243,33 @@ const structuredData = {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="secureaiframeworks.one — premium domain for secure AI frameworks" />
     <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:price:amount" content={SITE.price} />
+    <meta property="og:price:currency" content="USD" />
+    <meta property="product:availability" content="instock" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={SITE.ogImage} />
     <meta name="twitter:image:alt" content="secureaiframeworks.one" />
+    <meta name="twitter:label1" content="Price" />
+    <meta name="twitter:data1" content={`$${Number(SITE.price).toLocaleString()} USD`} />
+    <meta name="twitter:label2" content="Availability" />
+    <meta name="twitter:data2" content="In Stock" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://secureaiframeworks.one" />
+    <link rel="preload" as="image" href={SITE.productImage} fetchpriority="high" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'" />
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
-  <body>
+  <body class="h-full bg-[#0a0a0f] text-white">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 z-50 px-4 py-2 bg-brand-500 text-[#0a0a0f] rounded-xl font-semibold">Skip to main content</a>
     <slot />
+    {SITE.cfAnalyticsToken && (
+      <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={`{"token": "${SITE.cfAnalyticsToken}"}`}></script>
+    )}
   </body>
 </html>

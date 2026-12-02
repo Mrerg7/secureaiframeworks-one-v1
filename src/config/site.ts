@@ -18,6 +18,8 @@ export const SITE = {
     'https://secureaiframeworks.one/images/product-16x9.jpg',
     'https://secureaiframeworks.one/product.jpg',
   ],
+  /** Cloudflare Web Analytics token - set via CF_PAGES_ANALYTICS_TOKEN env var or add manually */
+  cfAnalyticsToken: import.meta.env.CF_PAGES_ANALYTICS_TOKEN || '',
 } as const;
 
 export const ACQUISITION_MAILTO = `mailto:${SITE.email}?subject=${encodeURIComponent('Acquisition Inquiry - secureaiframeworks.one')}&body=${encodeURIComponent('Hello,\n\nI am interested in acquiring secureaiframeworks.one. Please provide details and next steps.\n\nBest regards,')}`;
