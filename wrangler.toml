@@ -13,5 +13,6 @@ pattern = "www.secureaiframeworks.one"
 custom_domain = true
 
 [assets]
+not_found_handling = "404-page"
 directory = "./dist"
 html_handling = "auto-trailing-slash"
